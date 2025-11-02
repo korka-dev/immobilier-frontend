@@ -1,0 +1,454 @@
+{
+  "openapi": "3.1.0",
+  "info": { "title": "FastAPI", "version": "0.1.0" },
+  "paths": {
+    "/auth/login": {
+      "post": {
+        "tags": ["Authentication"],
+        "summary": "Login User",
+        "operationId": "login_user_auth_login_post",
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": { "$ref": "#/components/schemas/Body_login_user_auth_login_post" }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Token" } } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/HTTPValidationError" } } }
+          }
+        }
+      }
+    },
+    "/users/create": {
+      "post": {
+        "tags": ["Users"],
+        "summary": "Create User",
+        "operationId": "create_user_users_create_post",
+        "requestBody": {
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/UserCreate" } } },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/UserOut" } } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/HTTPValidationError" } } }
+          }
+        }
+      }
+    },
+    "/users/all": {
+      "get": {
+        "tags": ["Users"],
+        "summary": "Get All Users",
+        "operationId": "get_all_users_users_all_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": { "$ref": "#/components/schemas/UserOut" },
+                  "type": "array",
+                  "title": "Response Get All Users Users All Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/users/profil": {
+      "get": {
+        "tags": ["Users"],
+        "summary": "Get User Infos",
+        "operationId": "get_user_infos_users_profil_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/UserOut" } } }
+          }
+        },
+        "security": [{ "OAuth2PasswordBearer": [] }]
+      }
+    },
+    "/users/{id}": {
+      "get": {
+        "tags": ["Users"],
+        "summary": "Get User",
+        "operationId": "get_user_users__id__get",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Id" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/UserOut" } } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/HTTPValidationError" } } }
+          }
+        }
+      }
+    },
+    "/users/contact": {
+      "patch": {
+        "tags": ["Users"],
+        "summary": "Update Own Contact",
+        "operationId": "update_own_contact_users_contact_patch",
+        "requestBody": {
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/UserUpdateContact" } } },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/UserOut" } } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/HTTPValidationError" } } }
+          }
+        },
+        "security": [{ "OAuth2PasswordBearer": [] }]
+      }
+    },
+    "/posts/create": {
+      "post": {
+        "tags": ["Posts"],
+        "summary": "Create Property",
+        "operationId": "create_property_posts_create_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": { "$ref": "#/components/schemas/Body_create_property_posts_create_post" }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/PropertyOut" } } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/HTTPValidationError" } } }
+          }
+        },
+        "security": [{ "OAuth2PasswordBearer": [] }]
+      }
+    },
+    "/posts/public/all": {
+      "get": {
+        "tags": ["Posts"],
+        "summary": "Get All Properties",
+        "operationId": "get_all_properties_posts_public_all_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": { "$ref": "#/components/schemas/PropertyOut" },
+                  "type": "array",
+                  "title": "Response Get All Properties Posts Public All Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/posts/my-properties": {
+      "get": {
+        "tags": ["Posts"],
+        "summary": "Get My Properties",
+        "operationId": "get_my_properties_posts_my_properties_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": { "$ref": "#/components/schemas/PropertyOut" },
+                  "type": "array",
+                  "title": "Response Get My Properties Posts My Properties Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "OAuth2PasswordBearer": [] }]
+      }
+    },
+    "/posts/public/{property_id}": {
+      "get": {
+        "tags": ["Posts"],
+        "summary": "Get Property Public",
+        "operationId": "get_property_public_posts_public__property_id__get",
+        "parameters": [
+          {
+            "name": "property_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "title": "Property Id" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/PropertyOut" } } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/HTTPValidationError" } } }
+          }
+        }
+      }
+    },
+    "/posts/{property_id}": {
+      "patch": {
+        "tags": ["Posts"],
+        "summary": "Update Property",
+        "operationId": "update_property_posts__property_id__patch",
+        "security": [{ "OAuth2PasswordBearer": [] }],
+        "parameters": [
+          {
+            "name": "property_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "title": "Property Id" }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": { "$ref": "#/components/schemas/Body_update_property_posts__property_id__patch" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/PropertyOut" } } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/HTTPValidationError" } } }
+          }
+        }
+      },
+      "delete": {
+        "tags": ["Posts"],
+        "summary": "Delete Property",
+        "operationId": "delete_property_posts__property_id__delete",
+        "security": [{ "OAuth2PasswordBearer": [] }],
+        "parameters": [
+          {
+            "name": "property_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "title": "Property Id" }
+          }
+        ],
+        "responses": {
+          "204": { "description": "Successful Response" },
+          "422": {
+            "description": "Validation Error",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/HTTPValidationError" } } }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Body_create_property_posts_create_post": {
+        "properties": {
+          "title": { "type": "string", "title": "Title" },
+          "price": { "type": "number", "title": "Price" },
+          "type": { "type": "string", "title": "Type" },
+          "localisation": { "type": "string", "title": "Localisation" },
+          "adresse_complet": { "type": "string", "title": "Adresse Complet" },
+          "description": { "type": "string", "title": "Description" },
+          "surface": { "type": "number", "title": "Surface" },
+          "chambres": { "type": "integer", "title": "Chambres" },
+          "salle_de_bain": { "type": "integer", "title": "Salle De Bain" },
+          "equipement": { "type": "string", "title": "Equipement" },
+          "status": { "type": "string", "title": "Status", "default": "en cours" },
+          "images": { "items": { "type": "string", "format": "binary" }, "type": "array", "title": "Images" }
+        },
+        "type": "object",
+        "required": [
+          "title",
+          "price",
+          "type",
+          "localisation",
+          "adresse_complet",
+          "description",
+          "surface",
+          "chambres",
+          "salle_de_bain",
+          "equipement",
+          "images"
+        ],
+        "title": "Body_create_property_posts_create_post"
+      },
+      "Body_login_user_auth_login_post": {
+        "properties": {
+          "grant_type": {
+            "anyOf": [{ "type": "string", "pattern": "^password$" }, { "type": "null" }],
+            "title": "Grant Type"
+          },
+          "username": { "type": "string", "title": "Username" },
+          "password": { "type": "string", "format": "password", "title": "Password" },
+          "scope": { "type": "string", "title": "Scope", "default": "" },
+          "client_id": { "anyOf": [{ "type": "string" }, { "type": "null" }], "title": "Client Id" },
+          "client_secret": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "format": "password",
+            "title": "Client Secret"
+          }
+        },
+        "type": "object",
+        "required": ["username", "password"],
+        "title": "Body_login_user_auth_login_post"
+      },
+      "Body_update_property_posts__property_id__patch": {
+        "properties": {
+          "title": { "anyOf": [{ "type": "string" }, { "type": "null" }], "title": "Title" },
+          "price": { "anyOf": [{ "type": "number" }, { "type": "null" }], "title": "Price" },
+          "type": { "anyOf": [{ "type": "string" }, { "type": "null" }], "title": "Type" },
+          "localisation": { "anyOf": [{ "type": "string" }, { "type": "null" }], "title": "Localisation" },
+          "adresse_complet": { "anyOf": [{ "type": "string" }, { "type": "null" }], "title": "Adresse Complet" },
+          "description": { "anyOf": [{ "type": "string" }, { "type": "null" }], "title": "Description" },
+          "surface": { "anyOf": [{ "type": "number" }, { "type": "null" }], "title": "Surface" },
+          "chambres": { "anyOf": [{ "type": "integer" }, { "type": "null" }], "title": "Chambres" },
+          "salle_de_bain": { "anyOf": [{ "type": "integer" }, { "type": "null" }], "title": "Salle De Bain" },
+          "equipement": { "anyOf": [{ "type": "string" }, { "type": "null" }], "title": "Equipement" },
+          "status": { "anyOf": [{ "type": "string" }, { "type": "null" }], "title": "Status" }
+        },
+        "type": "object",
+        "title": "Body_update_property_posts__property_id__patch"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": { "items": { "$ref": "#/components/schemas/ValidationError" }, "type": "array", "title": "Detail" }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "PropertyOut": {
+        "properties": {
+          "title": { "type": "string", "title": "Title" },
+          "price": { "type": "number", "title": "Price" },
+          "type": { "type": "string", "title": "Type" },
+          "localisation": { "type": "string", "title": "Localisation" },
+          "adresse_complet": { "type": "string", "title": "Adresse Complet" },
+          "description": { "type": "string", "title": "Description" },
+          "surface": { "type": "number", "title": "Surface" },
+          "chambres": { "type": "integer", "title": "Chambres" },
+          "salle_de_bain": { "type": "integer", "title": "Salle De Bain" },
+          "equipement": { "items": { "type": "string" }, "type": "array", "title": "Equipement" },
+          "images": { "items": { "type": "string" }, "type": "array", "title": "Images" },
+          "owner_id": { "type": "string", "title": "Owner Id" },
+          "status": { "type": "string", "title": "Status" },
+          "created_at": { "type": "string", "format": "date-time", "title": "Created At" }
+        },
+        "type": "object",
+        "required": [
+          "title",
+          "price",
+          "type",
+          "localisation",
+          "adresse_complet",
+          "description",
+          "surface",
+          "chambres",
+          "salle_de_bain",
+          "equipement",
+          "images",
+          "owner_id",
+          "status",
+          "created_at"
+        ],
+        "title": "PropertyOut"
+      },
+      "Token": {
+        "properties": {
+          "access_token": { "type": "string", "title": "Access Token" },
+          "token_type": { "type": "string", "title": "Token Type", "default": "bearer" }
+        },
+        "type": "object",
+        "required": ["access_token"],
+        "title": "Token"
+      },
+      "UserCreate": {
+        "properties": {
+          "name": { "type": "string", "title": "Name" },
+          "email": { "type": "string", "format": "email", "title": "Email" },
+          "agence": { "type": "string", "title": "Agence" },
+          "contact": { "type": "string", "title": "Contact" },
+          "password": { "type": "string", "title": "Password" }
+        },
+        "type": "object",
+        "required": ["name", "email", "agence", "contact", "password"],
+        "title": "UserCreate"
+      },
+      "UserOut": {
+        "properties": {
+          "id": { "type": "string", "format": "uuid", "title": "Id" },
+          "name": { "type": "string", "title": "Name" },
+          "email": { "type": "string", "format": "email", "title": "Email" },
+          "agence": { "type": "string", "title": "Agence" },
+          "contact": { "type": "string", "title": "Contact" },
+          "created_at": { "type": "string", "format": "date-time", "title": "Created At" }
+        },
+        "type": "object",
+        "required": ["id", "name", "email", "agence", "contact", "created_at"],
+        "title": "UserOut"
+      },
+      "UserUpdateContact": {
+        "properties": { "contact": { "type": "string", "title": "Contact" } },
+        "type": "object",
+        "required": ["contact"],
+        "title": "UserUpdateContact"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": { "anyOf": [{ "type": "string" }, { "type": "integer" }] },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": { "type": "string", "title": "Message" },
+          "type": { "type": "string", "title": "Error Type" }
+        },
+        "type": "object",
+        "required": ["loc", "msg", "type"],
+        "title": "ValidationError"
+      }
+    },
+    "securitySchemes": {
+      "OAuth2PasswordBearer": { "type": "oauth2", "flows": { "password": { "scopes": {}, "tokenUrl": "auth/login" } } }
+    }
+  }
+}
